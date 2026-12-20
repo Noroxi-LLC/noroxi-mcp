@@ -180,7 +180,7 @@ The server lists every tool with its input schema: call `tools/list`.
 | Website checks | 3 per day per IP address, when your client calls from your own machine | counted against the account's hourly scan allowance |
 | Port scan, account tools | not available | available |
 
-Paid plans add more API keys and a larger scan allowance: [pricing](https://noroxi.com/en/pricing).
+Paid plans raise the allowance to 25,000 calls per day per key, with up to 5 keys, and add a larger scan allowance: [pricing](https://noroxi.com/en/pricing).
 
 Claude and ChatGPT reach the server from their own infrastructure, so one shared allowance would cover all of their users. From those two clients, website checks need sign-in; the lookups do not.
 
