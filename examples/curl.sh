@@ -1,6 +1,6 @@
 #!/bin/sh
 # The server is plain JSON-RPC over HTTPS, so any tool can be called without an MCP client.
-# No key is needed for the lookups below (60 tool calls per hour per IP address).
+# No key is needed for the lookups below (5,000 tool calls per day per IP address).
 
 MCP=https://noroxi.com/api/mcp
 

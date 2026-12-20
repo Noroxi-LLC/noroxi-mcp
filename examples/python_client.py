@@ -4,7 +4,7 @@
     python3 python_client.py
     python3 python_client.py pkg:pypi/django@4.2.0
 
-Lookups need no key (60 tool calls per hour per IP address). To use your account's
+Lookups need no key (5,000 tool calls per day per IP address). To use your account's
 daily allowance instead, set NOROXI_API_KEY to a key from
 https://noroxi.com/account/settings/api
 """

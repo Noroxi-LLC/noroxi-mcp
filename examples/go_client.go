@@ -3,7 +3,7 @@
 //	go run go_client.go
 //	go run go_client.go pkg:golang/golang.org/x/net@0.17.0
 //
-// Lookups need no key (60 tool calls per hour per IP address). To use your account's
+// Lookups need no key (5,000 tool calls per day per IP address). To use your account's
 // daily allowance instead, set NOROXI_API_KEY to a key from
 // https://noroxi.com/account/settings/api
 package main

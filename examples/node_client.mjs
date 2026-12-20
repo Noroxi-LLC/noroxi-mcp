@@ -4,7 +4,7 @@
 //   node node_client.mjs
 //   node node_client.mjs pkg:npm/express@4.17.1
 //
-// Lookups need no key (60 tool calls per hour per IP address). To use your account's
+// Lookups need no key (5,000 tool calls per day per IP address). To use your account's
 // daily allowance instead, set NOROXI_API_KEY to a key from
 // https://noroxi.com/account/settings/api
 
