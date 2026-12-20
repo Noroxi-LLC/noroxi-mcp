@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "noroxi": { "type": "http", "url": "https://noroxi.com/api/mcp" }
+  }
+}

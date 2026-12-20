@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "noroxi": {
+      "url": "https://noroxi.com/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_NOROXI_API_KEY" }
+    }
+  }
+}
