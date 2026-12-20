@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.noroxi/mcp",
+  "title": "Noroxi: CVE, WordPress and Website Security",
+  "description": "CVE lookups, WordPress scans, subdomain takeover checks and website security tests in one MCP server",
+  "version": "1.3.7",
+  "websiteUrl": "https://noroxi.com/en/cve/api",
+  "icons": [
+    { "src": "https://noroxi.com/logo-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://noroxi.com/api/mcp" }
+  ]
+}
