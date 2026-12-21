@@ -124,9 +124,24 @@ curl -s -X POST https://noroxi.com/api/mcp -H 'content-type: application/json' \
 ```
 
 - `result.structuredContent` holds the answer as JSON. `result.content[0].text` holds the same answer as text.
-- `result.isError: true` means the tool ran but refused (rate limit, sign-in needed, invalid target). The reason is in `result.content[0].text`.
-- A top-level `error` means the call itself was wrong (unknown tool, bad arguments).
+- `result.isError: true` means the tool refused (missing or invalid argument, rate limit, sign-in needed, invalid target). The reason is in `result.content[0].text`.
+- A top-level `error` means the call itself was wrong (unknown tool or method).
 - To use your account's daily allowance, set `NOROXI_API_KEY`; every script sends it as `Authorization: Bearer`.
+
+### Every tool, every argument
+
+[TOOLS.md](TOOLS.md) lists all 32 tools with every argument (type, allowed values, default) and 106 example calls. Each call was run against the server before it was written down. The same calls as runnable code:
+
+| Language | File | Run |
+| --- | --- | --- |
+| Python 3.8+ | [examples/all_tools.py](examples/all_tools.py) | `python3 all_tools.py lookups` |
+| Node.js 18+ | [examples/all_tools.mjs](examples/all_tools.mjs) | `node all_tools.mjs get_cve` |
+| PHP 7.4+ | [examples/all_tools.php](examples/all_tools.php) | `php all_tools.php check_package` |
+| Go | [examples/all_tools.go](examples/all_tools.go) | `go run all_tools.go scan_sbom` |
+
+Without an argument each file lists the tools. With a tool name it runs that tool's examples. `lookups` runs every database lookup, `site` every website check against the domain in `NOROXI_DOMAIN`, `account` every account tool that only reads. Tools that change your account run only when you name them.
+
+[tools.json](tools.json) is the server's own tool list (names, descriptions and input schemas), as returned by `tools/list`.
 
 ## Tools
 
