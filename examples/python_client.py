@@ -11,6 +11,7 @@ https://noroxi.com/account/settings/api
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 MCP = "https://noroxi.com/api/mcp"
@@ -25,12 +26,15 @@ def call_tool(name, arguments):
     if key:
         headers["authorization"] = "Bearer " + key
     req = urllib.request.Request(MCP, data=json.dumps(body).encode(), headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as res:
-        reply = json.load(res)
-    if "error" in reply:  # protocol error: unknown tool, bad arguments
+    try:
+        with urllib.request.urlopen(req, timeout=60) as res:
+            reply = json.load(res)
+    except urllib.error.HTTPError as e:  # 401: the tool needs a key; the body is still the JSON-RPC reply
+        reply = json.load(e)
+    if "error" in reply:  # protocol error: unknown tool or method
         raise RuntimeError(reply["error"]["message"])
     result = reply["result"]
-    if result.get("isError"):  # the tool ran but refused: rate limit, sign-in needed, invalid target
+    if result.get("isError"):  # the tool refused: missing argument, rate limit, sign-in needed, invalid target
         raise RuntimeError(result["content"][0]["text"])
     return result.get("structuredContent") or json.loads(result["content"][0]["text"])
 

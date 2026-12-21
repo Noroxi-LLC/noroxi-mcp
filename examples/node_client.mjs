@@ -20,7 +20,7 @@ export async function callTool(name, args) {
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
   });
   const reply = await res.json();
-  if (reply.error) throw new Error(reply.error.message); // protocol error: unknown tool, bad arguments
+  if (reply.error) throw new Error(reply.error.message); // protocol error: unknown tool or method
   const result = reply.result;
   if (result.isError) throw new Error(result.content[0].text); // the tool refused: rate limit, sign-in needed, invalid target
   return result.structuredContent ?? JSON.parse(result.content[0].text);

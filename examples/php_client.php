@@ -34,7 +34,7 @@ function call_tool(string $name, array $arguments): array
         throw new RuntimeException(curl_error($ch));
     }
     $reply = json_decode($raw, true);
-    if (isset($reply['error'])) { // protocol error: unknown tool, bad arguments
+    if (isset($reply['error'])) { // protocol error: unknown tool or method
         throw new RuntimeException($reply['error']['message']);
     }
     $result = $reply['result'];

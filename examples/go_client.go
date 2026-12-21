@@ -57,7 +57,7 @@ func callTool(name string, arguments map[string]any, out any) error {
 	if err := json.NewDecoder(res.Body).Decode(&r); err != nil {
 		return err
 	}
-	if r.Error != nil { // protocol error: unknown tool, bad arguments
+	if r.Error != nil { // protocol error: unknown tool or method
 		return errors.New(r.Error.Message)
 	}
 	if r.Result.IsError { // the tool refused: rate limit, sign-in needed, invalid target
